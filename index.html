@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Büşra Kısık — AI Research Engineer</title>
+<meta name="description" content="Büşra Kısık — Industrial Engineer building trustworthy AI systems for scientific discovery. Bayesian Hypothesis Search, scientific machine learning, validation-driven research software.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0b0d;
+  --bg-raised:#111318;
+  --border:#1f2228;
+  --border-strong:#2c303a;
+  --text:#e9eaec;
+  --text-dim:#8b8d95;
+  --text-faint:#54575f;
+  --accent:#3b82f6;
+  --accent-dim:rgba(59,130,246,0.12);
+  --accent-line:rgba(59,130,246,0.35);
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --maxw:1120px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*{animation-duration:0.001ms !important;animation-iteration-count:1 !important;transition-duration:0.001ms !important;}}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none;}
+::selection{background:var(--accent-dim);color:var(--accent);}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 40px;}
+@media (max-width:640px){.wrap{padding:0 22px;}}
+
+/* focus visibility */
+a:focus-visible, button:focus-visible{outline:1.5px solid var(--accent);outline-offset:3px;}
+
+/* ---------- nav ---------- */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  border-bottom:1px solid transparent;
+  transition:border-color .4s ease, background-color .4s ease;
+}
+header.scrolled{
+  border-bottom-color:var(--border);
+  background:rgba(10,11,13,0.82);
+  backdrop-filter:blur(10px);
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  height:64px;max-width:var(--maxw);margin:0 auto;padding:0 40px;
+}
+@media (max-width:640px){.nav-inner{padding:0 22px;}}
+.logo{
+  font-family:var(--mono);font-size:13px;letter-spacing:0.02em;color:var(--text);
+  display:flex;align-items:center;gap:8px;
+}
+.logo .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none;}
+nav.primary{display:flex;gap:32px;}
+nav.primary a{font-size:13px;color:var(--text-dim);transition:color .2s;position:relative;}
+nav.primary a:hover{color:var(--text);}
+nav.primary a::after{
+  content:'';position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--accent);
+  transition:width .25s ease;
+}
+nav.primary a:hover::after{width:100%;}
+@media (max-width:800px){nav.primary{display:none;}}
+.nav-right{display:flex;align-items:center;gap:18px;}
+.kbd-hint{
+  font-family:var(--mono);font-size:11px;color:var(--text-faint);
+  border:1px solid var(--border);border-radius:5px;padding:3px 7px;
+  display:flex;align-items:center;gap:4px;cursor:pointer;transition:border-color .2s,color .2s;
+}
+.kbd-hint:hover{border-color:var(--border-strong);color:var(--text-dim);}
+@media (max-width:640px){.kbd-hint{display:none;}}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  padding-top:64px;overflow:hidden;
+}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0.55;pointer-events:none;}
+.hero-inner{position:relative;z-index:2;padding-top:40px;padding-bottom:40px;}
+.eyebrow{
+  font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:0.06em;
+  display:flex;align-items:center;gap:10px;margin-bottom:28px;
+  opacity:0;animation:rise .7s ease forwards;animation-delay:.1s;
+}
+.eyebrow .line{width:28px;height:1px;background:var(--accent-line);}
+h1.name{
+  font-family:var(--serif);font-weight:400;font-size:clamp(48px,8vw,104px);line-height:0.98;
+  letter-spacing:-0.02em;color:var(--text);
+  opacity:0;animation:rise .8s ease forwards;animation-delay:.2s;
+}
+.hero-role{
+  font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(20px,2.6vw,30px);
+  color:var(--text-dim);margin-top:14px;max-width:680px;
+  opacity:0;animation:rise .8s ease forwards;animation-delay:.35s;
+}
+.hero-sub{
+  font-size:16px;color:var(--text-dim);max-width:520px;margin-top:26px;line-height:1.75;
+  opacity:0;animation:rise .8s ease forwards;animation-delay:.5s;
+}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px;opacity:0;animation:rise .8s ease forwards;animation-delay:.65s;}
+.btn{
+  font-family:var(--sans);font-size:13.5px;font-weight:500;padding:12px 22px;border-radius:6px;
+  display:inline-flex;align-items:center;gap:8px;transition:all .2s ease;border:1px solid var(--border-strong);
+}
+.btn.primary{background:var(--text);color:var(--bg);border-color:var(--text);}
+.btn.primary:hover{background:var(--accent);border-color:var(--accent);color:#fff;}
+.btn.ghost{color:var(--text-dim);}
+.btn.ghost:hover{color:var(--text);border-color:var(--text-dim);}
+@keyframes rise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+
+.scroll-cue{
+  position:absolute;bottom:36px;left:40px;font-family:var(--mono);font-size:11px;color:var(--text-faint);
+  display:flex;align-items:center;gap:10px;z-index:2;
+}
+@media (max-width:640px){.scroll-cue{left:22px;}}
+.scroll-cue .bar{width:1px;height:30px;background:linear-gradient(var(--text-faint),transparent);}
+
+/* ---------- section shell ---------- */
+section{padding:150px 0;border-top:1px solid var(--border);position:relative;}
+section:first-of-type{border-top:none;}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:64px;flex-wrap:wrap;}
+.section-num{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:0.08em;margin-bottom:14px;display:block;}
+.section-title{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4vw,44px);letter-spacing:-0.01em;}
+.section-desc{font-size:15px;color:var(--text-dim);max-width:400px;line-height:1.7;}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:80px;}
+@media (max-width:860px){.about-grid{grid-template-columns:1fr;gap:48px;}}
+.about-body p{font-size:16.5px;color:var(--text-dim);line-height:1.85;margin-bottom:22px;max-width:560px;}
+.about-body strong{color:var(--text);font-weight:500;}
+.about-facts{border-left:1px solid var(--border);padding-left:32px;}
+@media (max-width:860px){.about-facts{border-left:none;border-top:1px solid var(--border);padding-left:0;padding-top:32px;}}
+.fact{padding:18px 0;border-bottom:1px solid var(--border);}
+.fact:last-child{border-bottom:none;}
+.fact-label{font-family:var(--mono);font-size:11px;color:var(--text-faint);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:6px;}
+.fact-value{font-size:14.5px;color:var(--text);}
+
+/* ---------- research ---------- */
+.research-card{
+  border:1px solid var(--border);border-radius:14px;padding:56px;background:var(--bg-raised);
+}
+@media (max-width:640px){.research-card{padding:30px 24px;}}
+.research-top{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:36px;}
+.research-title{font-family:var(--serif);font-size:clamp(26px,3.4vw,36px);font-weight:400;max-width:600px;}
+.research-status{
+  font-family:var(--mono);font-size:11px;color:var(--accent);background:var(--accent-dim);
+  border:1px solid var(--accent-line);padding:6px 12px;border-radius:20px;height:fit-content;letter-spacing:0.04em;
+}
+.research-desc{color:var(--text-dim);font-size:15.5px;line-height:1.8;max-width:680px;margin-bottom:44px;}
+.research-desc code{font-family:var(--mono);font-size:14px;color:var(--accent);}
+
+.pipeline{display:flex;align-items:stretch;gap:0;margin-bottom:48px;overflow-x:auto;padding-bottom:8px;}
+.pipe-step{flex:1;min-width:150px;padding:20px 18px;border:1px solid var(--border);position:relative;background:var(--bg);}
+.pipe-step:not(:last-child){border-right:none;}
+.pipe-step:first-child{border-radius:8px 0 0 8px;}
+.pipe-step:last-child{border-radius:0 8px 8px 0;}
+.pipe-num{font-family:var(--mono);font-size:10px;color:var(--text-faint);margin-bottom:10px;}
+.pipe-title{font-size:13.5px;font-weight:500;color:var(--text);margin-bottom:6px;}
+.pipe-desc{font-size:12px;color:var(--text-dim);line-height:1.5;}
+.pipe-arrow{
+  position:absolute;right:-9px;top:50%;transform:translateY(-50%);width:16px;height:16px;
+  display:flex;align-items:center;justify-content:center;color:var(--text-faint);font-size:12px;z-index:2;background:var(--bg-raised);
+}
+
+.stack-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:44px;}
+.stack-chip{
+  font-family:var(--mono);font-size:12px;color:var(--text-dim);border:1px solid var(--border);
+  padding:7px 14px;border-radius:6px;
+}
+.research-actions{display:flex;flex-wrap:wrap;gap:12px;}
+
+/* ---------- projects ---------- */
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+@media (max-width:760px){.proj-grid{grid-template-columns:1fr;}}
+.proj-card{background:var(--bg);padding:40px;transition:background .3s ease;position:relative;}
+.proj-card:hover{background:var(--bg-raised);}
+.proj-status{font-family:var(--mono);font-size:10.5px;color:var(--text-faint);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:18px;}
+.proj-status.active{color:var(--accent);}
+.proj-name{font-family:var(--serif);font-size:22px;font-weight:400;margin-bottom:12px;transition:transform .3s ease;}
+.proj-card:hover .proj-name{transform:translateX(4px);}
+.proj-desc{font-size:14px;color:var(--text-dim);line-height:1.7;margin-bottom:20px;}
+.proj-link{font-size:12.5px;color:var(--text-dim);display:inline-flex;align-items:center;gap:6px;transition:color .2s;}
+.proj-card:hover .proj-link{color:var(--accent);}
+
+/* ---------- publications ---------- */
+.pub-item{border:1px solid var(--border);border-radius:12px;padding:36px;margin-bottom:20px;}
+.pub-title{font-family:var(--serif);font-size:20px;margin-bottom:10px;}
+.pub-meta{font-family:var(--mono);font-size:12px;color:var(--text-faint);margin-bottom:18px;}
+.pub-abstract{font-size:14.5px;color:var(--text-dim);line-height:1.75;margin-bottom:22px;}
+.pub-actions{display:flex;gap:12px;flex-wrap:wrap;}
+.pub-actions .btn{padding:9px 16px;font-size:12.5px;}
+.pub-empty{
+  border:1px dashed var(--border-strong);border-radius:12px;padding:48px;text-align:center;color:var(--text-faint);
+  font-size:14px;
+}
+
+/* ---------- open source ---------- */
+.oss-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;}
+@media (max-width:860px){.oss-grid{grid-template-columns:1fr;gap:48px;}}
+.oss-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:40px;}
+.oss-stat{background:var(--bg);padding:24px 16px;text-align:center;}
+.oss-stat-num{font-family:var(--serif);font-size:28px;color:var(--text);}
+.oss-stat-label{font-family:var(--mono);font-size:10px;color:var(--text-faint);margin-top:6px;letter-spacing:0.04em;text-transform:uppercase;}
+.repo-item{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--border);}
+.repo-item:last-child{border-bottom:none;}
+.repo-name{font-family:var(--mono);font-size:14px;color:var(--text);}
+.repo-desc{font-size:12.5px;color:var(--text-faint);margin-top:4px;}
+.repo-lang{font-size:11px;color:var(--text-dim);font-family:var(--mono);display:flex;align-items:center;gap:6px;}
+.lang-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);}
+
+/* ---------- skills ---------- */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;}
+@media (max-width:860px){.skills-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:560px){.skills-grid{grid-template-columns:1fr;}}
+.skill-cat-title{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:20px;}
+.skill-list{display:flex;flex-direction:column;gap:14px;}
+.skill-row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:12px;}
+.skill-name{font-size:14.5px;color:var(--text);}
+.skill-tag{font-family:var(--mono);font-size:10px;color:var(--text-faint);}
+
+/* ---------- timeline ---------- */
+.tl{position:relative;padding-left:32px;}
+.tl::before{content:'';position:absolute;left:0;top:6px;bottom:6px;width:1px;background:var(--border);}
+.tl-item{position:relative;padding-bottom:52px;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-item::before{content:'';position:absolute;left:-36px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1.5px solid var(--accent);}
+.tl-period{font-family:var(--mono);font-size:11.5px;color:var(--text-faint);margin-bottom:8px;}
+.tl-title{font-size:16px;color:var(--text);font-weight:500;margin-bottom:4px;}
+.tl-org{font-size:13.5px;color:var(--text-dim);margin-bottom:10px;}
+.tl-desc{font-size:13.5px;color:var(--text-dim);line-height:1.7;max-width:600px;}
+
+/* ---------- contact ---------- */
+.contact-wrap{display:grid;grid-template-columns:1.2fr 0.8fr;gap:80px;align-items:start;}
+@media (max-width:860px){.contact-wrap{grid-template-columns:1fr;gap:48px;}}
+.contact-lead{font-family:var(--serif);font-size:clamp(26px,3.6vw,38px);line-height:1.3;font-weight:400;max-width:520px;}
+.contact-lead a{color:var(--accent);border-bottom:1px solid var(--accent-line);}
+.contact-links{display:flex;flex-direction:column;}
+.clink{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--border);transition:padding-left .2s ease;}
+.clink:hover{padding-left:8px;color:var(--accent);}
+.clink:last-child{border-bottom:none;}
+.clink-label{font-family:var(--mono);font-size:11px;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.05em;}
+.clink-value{font-size:14.5px;}
+
+footer{border-top:1px solid var(--border);padding:36px 0;}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11.5px;color:var(--text-faint);flex-wrap:wrap;gap:12px;}
+
+/* ---------- command palette ---------- */
+.cmdk-overlay{
+  position:fixed;inset:0;background:rgba(6,7,9,0.7);backdrop-filter:blur(3px);z-index:1000;
+  display:flex;align-items:flex-start;justify-content:center;padding-top:14vh;opacity:0;pointer-events:none;transition:opacity .18s ease;
+}
+.cmdk-overlay.open{opacity:1;pointer-events:auto;}
+.cmdk-box{
+  width:min(520px,88vw);background:var(--bg-raised);border:1px solid var(--border-strong);border-radius:12px;
+  overflow:hidden;transform:translateY(-8px);transition:transform .18s ease;
+}
+.cmdk-overlay.open .cmdk-box{transform:translateY(0);}
+.cmdk-input{
+  width:100%;background:transparent;border:none;border-bottom:1px solid var(--border);color:var(--text);
+  font-family:var(--sans);font-size:15px;padding:18px 20px;outline:none;
+}
+.cmdk-input::placeholder{color:var(--text-faint);}
+.cmdk-list{max-height:340px;overflow-y:auto;padding:8px;}
+.cmdk-item{padding:12px 14px;border-radius:7px;font-size:13.5px;color:var(--text-dim);cursor:pointer;display:flex;justify-content:space-between;align-items:center;}
+.cmdk-item:hover, .cmdk-item.active{background:var(--accent-dim);color:var(--text);}
+.cmdk-item-sub{font-family:var(--mono);font-size:11px;color:var(--text-faint);}
+
+/* generic mono badge */
+.mono-badge{font-family:var(--mono);font-size:11px;color:var(--text-faint);}
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="nav-inner">
+    <a href="#top" class="logo"><span class="dot"></span>BÜŞRA KISIK</a>
+    <nav class="primary">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#publications">Publications</a>
+      <a href="#opensource">Open source</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <div class="kbd-hint" id="cmdkTrigger"><span>⌘</span><span>K</span></div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" style="border-top:none;padding:0;">
+    <canvas id="hero-canvas"></canvas>
+    <div class="wrap hero-inner">
+      <div class="eyebrow"><span class="line"></span>AI FOR SCIENCE — ISTANBUL, TÜRKİYE</div>
+      <h1 class="name">Büşra Kısık</h1>
+      <p class="hero-role">Building trustworthy AI systems for scientific discovery.</p>
+      <p class="hero-sub">Industrial engineer working at the intersection of probabilistic reasoning, validation-driven generation, and research software — exploring how AI for materials discovery can be made <strong style="color:var(--text);font-weight:500;">verifiable, not just fluent.</strong></p>
+      <div class="hero-ctas">
+        <a href="#research" class="btn primary">View research →</a>
+        <a href="https://github.com/busrakisik" target="_blank" rel="noopener" class="btn ghost">GitHub</a>
+        <a href="#contact" class="btn ghost">Contact</a>
+      </div>
+    </div>
+    <div class="scroll-cue"><div class="bar"></div>SCROLL</div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-num">01 — ABOUT</span>
+          <h2 class="section-title">A systems thinker,<br>trained on production, aimed at research.</h2>
+        </div>
+      </div>
+      <div class="about-grid reveal">
+        <div class="about-body">
+          <p>I'm an industrial engineering student at Beykoz University, but the label undersells what I actually spend my time on: building software that lets AI systems reason under uncertainty and show their work. My starting question is rarely "can the model do this" — it's <strong>"can I trust why it did this."</strong></p>
+          <p>That question led to <strong>Bayesian Hypothesis Search</strong>, an open-source research framework that pairs LLM-assisted iteration with structured validation, reproducibility tracking, and provenance — treating a research pipeline less like a chat and more like an experiment that has to survive scrutiny.</p>
+          <p>Before any of this, I spent nearly four years in analytical operations at an Apple Premium Reseller, where I rebuilt KPI reporting and workflow systems used across two departments. It's where I learned that elegant systems thinking means nothing if the underlying data can't be trusted — a lesson I now apply to AI validation instead of retail dashboards.</p>
+          <p>Long term, I want to work on the layer between statistical inference and physical science: AI that proposes hypotheses about materials, molecules, and mechanisms, and validation infrastructure rigorous enough that a domain scientist would actually believe the output.</p>
+        </div>
+        <div class="about-facts">
+          <div class="fact"><div class="fact-label">Focus</div><div class="fact-value">Scientific ML · Bayesian methods · AI validation</div></div>
+          <div class="fact"><div class="fact-label">Education</div><div class="fact-value">B.Sc. Industrial Engineering, Beykoz University (2021 – 2027)</div></div>
+          <div class="fact"><div class="fact-label">Background</div><div class="fact-value">4 years analytical operations, Apple Premium Reseller</div></div>
+          <div class="fact"><div class="fact-label">Languages</div><div class="fact-value">Turkish (native) · English (professional) · German (basic)</div></div>
+          <div class="fact"><div class="fact-label">Based in</div><div class="fact-value">Istanbul, Türkiye</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED RESEARCH -->
+  <section id="research">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-num">02 — FEATURED RESEARCH</span>
+          <h2 class="section-title">Bayesian Hypothesis Search</h2>
+        </div>
+        <p class="section-desc">A modular framework for hypothesis-driven research, built to make LLM-assisted discovery reproducible.</p>
+      </div>
+
+      <div class="research-card reveal">
+        <div class="research-top">
+          <h3 class="research-title">Structured, validation-first infrastructure for AI-assisted scientific research.</h3>
+          <span class="research-status">● ACTIVE — 2025 / PRESENT</span>
+        </div>
+        <p class="research-desc">
+          Most LLM-assisted research tools optimize for fluent output. BHS optimizes for the opposite failure mode: a hypothesis that sounds right but can't be traced back to evidence. The framework wraps iterative LLM reasoning in a structured pipeline — every generated hypothesis passes through automated validation and reporting before it's accepted, with full provenance so a result can be reproduced, audited, or rejected on its own terms. Applied initially to inverse materials design, the architecture is domain-agnostic by construction. Published as open research software with a permanent identifier at <code>DOI: 10.5281/zenodo.21761835</code>.
+        </p>
+
+        <div class="pipeline">
+          <div class="pipe-step"><div class="pipe-num">01</div><div class="pipe-title">Hypothesis generation</div><div class="pipe-desc">LLM-assisted iterative proposal of candidate hypotheses.</div><div class="pipe-arrow">→</div></div>
+          <div class="pipe-step"><div class="pipe-num">02</div><div class="pipe-title">Structured refinement</div><div class="pipe-desc">Modular workflow components narrow and reframe each candidate.</div><div class="pipe-arrow">→</div></div>
+          <div class="pipe-step"><div class="pipe-num">03</div><div class="pipe-title">Automated validation</div><div class="pipe-desc">Rule-based and computational checks against source constraints.</div><div class="pipe-arrow">→</div></div>
+          <div class="pipe-step"><div class="pipe-num">04</div><div class="pipe-title">Provenance tracking</div><div class="pipe-desc">Every accepted output is traceable to its generating run.</div><div class="pipe-arrow">→</div></div>
+          <div class="pipe-step"><div class="pipe-num">05</div><div class="pipe-title">Reproducible report</div><div class="pipe-desc">Structured, citable research output with full audit trail.</div></div>
+        </div>
+
+        <div class="stack-row">
+          <span class="stack-chip">Python</span>
+          <span class="stack-chip">LLM workflows</span>
+          <span class="stack-chip">Validation pipelines</span>
+          <span class="stack-chip">Reproducibility</span>
+          <span class="stack-chip">Provenance tracking</span>
+          <span class="stack-chip">Zenodo</span>
+        </div>
+
+        <div class="research-actions">
+          <a href="https://github.com/busrakisik/inverse-materials-design" target="_blank" rel="noopener" class="btn primary">GitHub repository →</a>
+          <a href="https://doi.org/10.5281/zenodo.21761835" target="_blank" rel="noopener" class="btn ghost">Zenodo DOI</a>
+          <a href="#publications" class="btn ghost">Paper (in preparation)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-num">03 — PROJECTS</span>
+          <h2 class="section-title">Research lines, in progress and ahead.</h2>
+        </div>
+      </div>
+      <div class="proj-grid reveal">
+        <div class="proj-card">
+          <div class="proj-status active">Active</div>
+          <div class="proj-name">Bayesian Hypothesis Search</div>
+          <p class="proj-desc">Validation-first framework for LLM-assisted hypothesis generation, with reproducibility and provenance built into the pipeline rather than bolted on.</p>
+          <a href="https://github.com/busrakisik/inverse-materials-design" target="_blank" rel="noopener" class="proj-link">View repository →</a>
+        </div>
+        <div class="proj-card">
+          <div class="proj-status active">Active</div>
+          <div class="proj-name">Inverse Materials Design</div>
+          <p class="proj-desc">Applying the BHS framework to propose and validate candidate materials against target properties — the first domain testbed for the architecture.</p>
+          <a href="https://github.com/busrakisik/inverse-materials-design" target="_blank" rel="noopener" class="proj-link">View repository →</a>
+        </div>
+        <div class="proj-card">
+          <div class="proj-status">Planned</div>
+          <div class="proj-name">AI Validation Framework</div>
+          <p class="proj-desc">A standalone, domain-agnostic library for the validation and provenance layer of BHS — packaged so other research pipelines can adopt it directly.</p>
+          <a href="#contact" class="proj-link">Follow progress →</a>
+        </div>
+        <div class="proj-card">
+          <div class="proj-status">Exploring</div>
+          <div class="proj-name">Future research</div>
+          <p class="proj-desc">Open questions on uncertainty quantification for LLM-generated scientific claims, and what "peer review" should look like for machine-assisted hypotheses.</p>
+          <a href="#contact" class="proj-link">Get in touch →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section id="publications">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-num">04 — PUBLICATIONS</span>
+          <h2 class="section-title">Written record.</h2>
+        </div>
+        <p class="section-desc">Formal writeups follow the software. The first paper on Bayesian Hypothesis Search is in preparation.</p>
+      </div>
+      <div class="reveal">
+        <div class="pub-item">
+          <div class="pub-title">Bayesian Hypothesis Search: a validation-first framework for LLM-assisted scientific research</div>
+          <div class="pub-meta">Büşra Kısık · Preprint in preparation · DOI (software): 10.5281/zenodo.21761835</div>
+          <p class="pub-abstract">This paper will formalize the BHS architecture — its hypothesis generation loop, validation and provenance layer, and reproducibility guarantees — and report results from its first application to inverse materials design.</p>
+          <div class="pub-actions">
+            <a href="https://github.com/busrakisik/inverse-materials-design" target="_blank" rel="noopener" class="btn ghost">GitHub</a>
+            <a href="https://doi.org/10.5281/zenodo.21761835" target="_blank" rel="noopener" class="btn ghost">DOI record</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPEN SOURCE -->
+  <section id="opensource">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-num">05 — OPEN SOURCE</span>
+          <h2 class="section-title">Publishing the work, not just the result.</h2>
+        </div>
+        <p class="section-desc">Research software, published openly with documentation and a permanent record — github.com/busrakisik</p>
+      </div>
+      <div class="oss-grid reveal">
+        <div>
+          <div class="oss-stats">
+            <div class="oss-stat"><div class="oss-stat-num">1</div><div class="oss-stat-label">DOI Release</div></div>
+            <div class="oss-stat"><div class="oss-stat-num">2025</div><div class="oss-stat-label">Active Since</div></div>
+            <div class="oss-stat"><div class="oss-stat-num">MIT</div><div class="oss-stat-label">License</div></div>
+          </div>
+          <p style="font-size:14.5px;color:var(--text-dim);line-height:1.75;">Every release of Bayesian Hypothesis Search ships with technical documentation and a citable archive on Zenodo — the goal is that another researcher could reproduce a run without asking me a single question.</p>
+        </div>
+        <div>
+          <div class="skill-cat-title">Pinned</div>
+          <div class="repo-item">
+            <div>
+              <div class="repo-name">inverse-materials-design</div>
+              <div class="repo-desc">Bayesian Hypothesis Search — validation-first LLM research framework</div>
+            </div>
+            <div class="repo-lang"><span class="lang-dot"></span>Python</div>
+          </div>
+          <div class="repo-item">
+            <div>
+              <div class="repo-name">busrakisik.github.io</div>
+              <div class="repo-desc">This site — research portfolio and notes</div>
+            </div>
+            <div class="repo-lang"><span class="lang-dot" style="background:var(--text-faint);"></span>TypeScript</div>
+          </div>
+          <div class="repo-item">
+            <div>
+              <div class="repo-name">validation-pipelines</div>
+              <div class="repo-desc">Planned — standalone validation and provenance library</div>
+            </div>
+            <div class="repo-lang"><span class="lang-dot" style="background:var(--text-faint);"></span>Planned</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-num">06 — CAPABILITIES</span>
+          <h2 class="section-title">Tools of the trade.</h2>
+        </div>
+      </div>
+      <div class="skills-grid reveal">
+        <div>
+          <div class="skill-cat-title">Machine learning & research</div>
+          <div class="skill-list">
+            <div class="skill-row"><span class="skill-name">Bayesian methods</span><span class="skill-tag">CORE</span></div>
+            <div class="skill-row"><span class="skill-name">LLM-based workflows</span><span class="skill-tag">CORE</span></div>
+            <div class="skill-row"><span class="skill-name">Validation pipelines</span><span class="skill-tag">CORE</span></div>
+            <div class="skill-row"><span class="skill-name">Research automation</span><span class="skill-tag">CORE</span></div>
+            <div class="skill-row"><span class="skill-name">Materials AI</span><span class="skill-tag">APPLIED</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="skill-cat-title">Engineering & data</div>
+          <div class="skill-list">
+            <div class="skill-row"><span class="skill-name">Python</span><span class="skill-tag">DAILY</span></div>
+            <div class="skill-row"><span class="skill-name">SQL</span><span class="skill-tag">DAILY</span></div>
+            <div class="skill-row"><span class="skill-name">Pandas / NumPy</span><span class="skill-tag">DAILY</span></div>
+            <div class="skill-row"><span class="skill-name">Java, MATLAB</span><span class="skill-tag">WORKING</span></div>
+            <div class="skill-row"><span class="skill-name">Reproducibility & provenance</span><span class="skill-tag">CORE</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="skill-cat-title">Systems & operations</div>
+          <div class="skill-list">
+            <div class="skill-row"><span class="skill-name">Power BI / Tableau</span><span class="skill-tag">DAILY</span></div>
+            <div class="skill-row"><span class="skill-name">Process improvement</span><span class="skill-tag">APPLIED</span></div>
+            <div class="skill-row"><span class="skill-name">KPI reporting</span><span class="skill-tag">APPLIED</span></div>
+            <div class="skill-row"><span class="skill-name">Technical documentation</span><span class="skill-tag">CORE</span></div>
+            <div class="skill-row"><span class="skill-name">Cross-functional coordination</span><span class="skill-tag">APPLIED</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section id="timeline">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-num">07 — TIMELINE</span>
+          <h2 class="section-title">How I got here.</h2>
+        </div>
+      </div>
+      <div class="tl reveal">
+        <div class="tl-item">
+          <div class="tl-period">2025 — PRESENT</div>
+          <div class="tl-title">Bayesian Hypothesis Search</div>
+          <div class="tl-org">Open-source research software</div>
+          <div class="tl-desc">Designed and published a modular, validation-first framework for LLM-assisted hypothesis generation, with a permanent Zenodo archive.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-period">OCT 2025 — DEC 2025</div>
+          <div class="tl-title">Project Intern</div>
+          <div class="tl-org">TNC Group, Istanbul</div>
+          <div class="tl-desc">Supported project planning through scope definition, scheduling, risk tracking, and structured progress reporting.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-period">2025</div>
+          <div class="tl-title">AI competitive intelligence analysis</div>
+          <div class="tl-org">Self-initiated research</div>
+          <div class="tl-desc">Analyzed positioning, pricing, and go-to-market strategy across major AI companies into a structured intelligence brief.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-period">FEB 2022 — DEC 2025</div>
+          <div class="tl-title">Product Specialist / Senior Sales Consultant</div>
+          <div class="tl-org">Gürgençler Bilişim İletişim, Apple Premium Reseller</div>
+          <div class="tl-desc">Built Power BI and Excel reporting that cut reporting time ~30%; redesigned KPI workflows for a ~20% efficiency gain; maintained a shared CRM data structure across two departments.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-period">2023</div>
+          <div class="tl-title">Thortech Engineering Optimization</div>
+          <div class="tl-org">İTÜ Çekirdek Innovation Program — Top 5 finalist</div>
+          <div class="tl-desc">Built a quantitative optimization model to identify production bottlenecks, selected as a national top-5 finalist.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-period">DEC 2022 — FEB 2023</div>
+          <div class="tl-title">Assistant Club Manager</div>
+          <div class="tl-org">Beykoz University</div>
+          <div class="tl-desc">Coordinated university initiatives across student teams, institutional stakeholders, and external NGO partners.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-period">SEP 2021 — MAY 2027</div>
+          <div class="tl-title">B.Sc. Industrial Engineering</div>
+          <div class="tl-org">Beykoz University, Istanbul (English-medium)</div>
+          <div class="tl-desc">Coursework spanning optimization, systems thinking, and quantitative analysis, applied throughout to AI and research software.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-num">08 — CONTACT</span>
+          <h2 class="section-title">Get in touch.</h2>
+        </div>
+      </div>
+      <div class="contact-wrap reveal">
+        <p class="contact-lead">Open to research collaborations, internships, and conversations about AI for science. The fastest way to reach me is <a href="mailto:busrakskk66@gmail.com">email</a>.</p>
+        <div class="contact-links">
+          <a href="mailto:busrakskk66@gmail.com" class="clink"><span class="clink-label">Email</span><span class="clink-value">busrakskk66@gmail.com</span></a>
+          <a href="https://github.com/busrakisik" target="_blank" rel="noopener" class="clink"><span class="clink-label">GitHub</span><span class="clink-value">github.com/busrakisik</span></a>
+          <a href="https://linkedin.com/in/buskskk" target="_blank" rel="noopener" class="clink"><span class="clink-label">LinkedIn</span><span class="clink-value">linkedin.com/in/buskskk</span></a>
+          <a href="#" class="clink"><span class="clink-label">Google Scholar</span><span class="clink-value">Coming soon</span></a>
+          <a href="#" class="clink"><span class="clink-label">ORCID</span><span class="clink-value">Coming soon</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>© 2026 BÜŞRA KISIK — ISTANBUL</span>
+    <span>BUILT WITH ATTENTION TO DETAIL</span>
+  </div>
+</footer>
+
+<!-- COMMAND PALETTE -->
+<div class="cmdk-overlay" id="cmdkOverlay">
+  <div class="cmdk-box">
+    <input class="cmdk-input" id="cmdkInput" placeholder="Jump to a section…" autocomplete="off">
+    <div class="cmdk-list" id="cmdkList"></div>
+  </div>
+</div>
+
+<script>
+/* ---- header scroll state ---- */
+const header = document.getElementById('siteHeader');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 8);
+}, {passive:true});
+
+/* ---- reveal on scroll ---- */
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold:0.12});
+revealEls.forEach(el => io.observe(el));
+
+/* ---- hero canvas: Bayesian prior -> posterior update visualization ---- */
+(function(){
+  const canvas = document.getElementById('hero-canvas');
+  const ctx = canvas.getContext('2d');
+  let w,h,dpr;
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio||1, 2);
+    w = canvas.clientWidth; h = canvas.clientHeight;
+    canvas.width = w*dpr; canvas.height = h*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function gauss(x, mu, sigma){
+    return Math.exp(-0.5*Math.pow((x-mu)/sigma,2)) / (sigma*Math.sqrt(2*Math.PI));
+  }
+
+  let t = 0;
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    const baseY = h*0.62;
+    const ampScale = Math.min(h*0.30, 160);
+    const marginX = w*0.06;
+    const plotW = w - marginX*2;
+
+    // cycle progress 0..1 : prior -> posterior convergence, loops
+    const cycle = reduceMotion ? 0.85 : (0.5 + 0.5*Math.sin(t*0.0007));
+    const progress = Math.max(0, Math.min(1, cycle));
+
+    const priorMu = 0.30, priorSigma = 0.16;
+    const postMu = 0.58, postSigma = 0.055;
+
+    const mu = priorMu + (postMu-priorMu)*progress;
+    const sigma = priorSigma + (postSigma-priorSigma)*progress;
+
+    ctx.save();
+    ctx.strokeStyle = 'rgba(59,130,246,' + (0.55) + ')';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    const N = 220;
+    let maxVal = gauss(mu, mu, sigma);
+    for(let i=0;i<=N;i++){
+      const xn = i/N;
+      const x = marginX + xn*plotW;
+      const val = gauss(xn, mu, sigma) / maxVal;
+      const y = baseY - val*ampScale;
+      if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+
+    // fill
+    ctx.lineTo(marginX+plotW, baseY);
+    ctx.lineTo(marginX, baseY);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(59,130,246,0.05)';
+    ctx.fill();
+
+    // faint ghost of the opposite end (prior when near posterior, vice versa)
+    ctx.beginPath();
+    const ghostMu = progress > 0.5 ? priorMu : postMu;
+    const ghostSigma = progress > 0.5 ? priorSigma : postSigma;
+    const ghostMax = gauss(ghostMu, ghostMu, ghostSigma);
+    for(let i=0;i<=N;i++){
+      const xn = i/N;
+      const x = marginX + xn*plotW;
+      const val = gauss(xn, ghostMu, ghostSigma) / ghostMax;
+      const y = baseY - val*ampScale;
+      if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+    }
+    ctx.strokeStyle = 'rgba(139,141,149,0.18)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // baseline
+    ctx.beginPath();
+    ctx.moveTo(marginX, baseY);
+    ctx.lineTo(marginX+plotW, baseY);
+    ctx.strokeStyle = 'rgba(31,34,40,0.9)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    ctx.restore();
+
+    if(!reduceMotion){ t += 16; requestAnimationFrame(draw); }
+  }
+  draw();
+})();
+
+/* ---- command palette ---- */
+const cmdkOverlay = document.getElementById('cmdkOverlay');
+const cmdkInput = document.getElementById('cmdkInput');
+const cmdkList = document.getElementById('cmdkList');
+const cmdkTrigger = document.getElementById('cmdkTrigger');
+
+const commands = [
+  {label:'About', sub:'Biography', href:'#about'},
+  {label:'Featured research', sub:'Bayesian Hypothesis Search', href:'#research'},
+  {label:'Projects', sub:'Research lines', href:'#projects'},
+  {label:'Publications', sub:'Written record', href:'#publications'},
+  {label:'Open source', sub:'GitHub activity', href:'#opensource'},
+  {label:'Capabilities', sub:'Skills', href:'#skills'},
+  {label:'Timeline', sub:'Education & experience', href:'#timeline'},
+  {label:'Contact', sub:'Email, GitHub, LinkedIn', href:'#contact'},
+  {label:'GitHub profile', sub:'github.com/busrakisik', href:'https://github.com/busrakisik'},
+  {label:'LinkedIn', sub:'linkedin.com/in/buskskk', href:'https://linkedin.com/in/buskskk'},
+];
+
+let activeIdx = 0;
+function renderCmdk(query){
+  const q = query.trim().toLowerCase();
+  const filtered = commands.filter(c => c.label.toLowerCase().includes(q) || c.sub.toLowerCase().includes(q));
+  cmdkList.innerHTML = '';
+  filtered.forEach((c, i) => {
+    const item = document.createElement('div');
+    item.className = 'cmdk-item' + (i===activeIdx ? ' active' : '');
+    item.innerHTML = `<span>${c.label}</span><span class="cmdk-item-sub">${c.sub}</span>`;
+    item.addEventListener('click', () => go(c.href));
+    cmdkList.appendChild(item);
+  });
+  cmdkList.dataset.count = filtered.length;
+  cmdkList._filtered = filtered;
+}
+function go(href){
+  closeCmdk();
+  if(href.startsWith('http')) window.open(href,'_blank','noopener');
+  else document.querySelector(href)?.scrollIntoView({behavior:'smooth'});
+}
+function openCmdk(){
+  cmdkOverlay.classList.add('open');
+  cmdkInput.value=''; activeIdx=0; renderCmdk('');
+  setTimeout(()=>cmdkInput.focus(), 50);
+}
+function closeCmdk(){ cmdkOverlay.classList.remove('open'); }
+
+cmdkTrigger.addEventListener('click', openCmdk);
+cmdkOverlay.addEventListener('click', (e)=>{ if(e.target===cmdkOverlay) closeCmdk(); });
+cmdkInput.addEventListener('input', (e)=>{ activeIdx=0; renderCmdk(e.target.value); });
+
+document.addEventListener('keydown', (e) => {
+  if((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); cmdkOverlay.classList.contains('open') ? closeCmdk() : openCmdk(); }
+  if(e.key==='Escape') closeCmdk();
+  if(cmdkOverlay.classList.contains('open')){
+    const filtered = cmdkList._filtered || [];
+    if(e.key==='ArrowDown'){ e.preventDefault(); activeIdx=Math.min(activeIdx+1, filtered.length-1); renderList(); }
+    if(e.key==='ArrowUp'){ e.preventDefault(); activeIdx=Math.max(activeIdx-1,0); renderList(); }
+    if(e.key==='Enter'){ e.preventDefault(); if(filtered[activeIdx]) go(filtered[activeIdx].href); }
+  }
+});
+function renderList(){
+  [...cmdkList.children].forEach((el,i)=> el.classList.toggle('active', i===activeIdx));
+  cmdkList.children[activeIdx]?.scrollIntoView({block:'nearest'});
+}
+</script>
+</body>
+</html>
